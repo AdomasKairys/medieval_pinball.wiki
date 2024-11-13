@@ -1,18 +1,18 @@
 # Game scene
 
-
+Game scene cosists of three bumpers in the top right corner, cannon plunger bottom right, collectable in above the pit, bouncy colliders on some of the walls, two flippers in bottom middle and multiple walls as shown bellow. 
 
 ![image](https://github.com/user-attachments/assets/e979b224-8e92-4773-a8df-6b7912882603)
 
+## User Interface
 
-
-# User Interface
+Main game interface is simple, it only has the current score and the high score. Additionally there could be a settigs button in the top right corner. 
 
 ![image](https://github.com/user-attachments/assets/9ac9dd2d-042f-4666-a0a5-285b7e2ef5b1)
 
+The main menu interface has two buttons: one for starting the game and another for quitting. It also includes a text field displaying the high score and a simple control scheme at the top.
+
 ![image](https://github.com/user-attachments/assets/dbd583e8-5c9a-494b-b303-1c7d20ea0a0e)
-
-
 
 # Sprites
 
