@@ -1,4 +1,4 @@
-## Game scene
+# Game scene
 
 
 
@@ -6,13 +6,13 @@
 
 
 
-## User Interface
+# User Interface
 
 ![image](https://github.com/user-attachments/assets/9ac9dd2d-042f-4666-a0a5-285b7e2ef5b1)
 
 
 
-## Sprites
+# Sprites
 
 All of the sprites where created using [piskelapp](https://www.piskelapp.com/p/create/sprite) website.
 
