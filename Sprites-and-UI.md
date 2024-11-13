@@ -23,6 +23,11 @@ Sprite for the games background
 <img src="https://github.com/AdomasKairys/medieval_pinball/blob/main/sprites/background.png" alt-text="background" width="300" />
 <br>
 <br>
+Sprite for the games main menu
+<br>
+<img src="https://github.com/AdomasKairys/medieval_pinball/blob/main/sprites/menu.png" alt-text="background" width="300" />
+<br>
+<br>
 Breakable object sprite
 <br>
 <img src="https://github.com/AdomasKairys/medieval_pinball/blob/main/sprites/barricade.png" alt-text="background" width="300" />
