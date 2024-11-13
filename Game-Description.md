@@ -1,4 +1,4 @@
-# Game scenario
+# Game Scenario
 
 2D pinball game set in medieval setting using GoDot.
 
