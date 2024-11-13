@@ -28,12 +28,41 @@ Active bumpers additionally have an area2d node attached to them. This allows fo
 
 ```
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player") and body is RigidBody2D:
-		_default_sprite.texture = on_hit_texture
-		var direction = (body.global_position - global_position).normalized()
-		body.apply_impulse(-direction*100)
+	if not body.is_in_group("Player") and body is not RigidBody2D:
+		return
+	_default_sprite.texture = on_hit_texture
+	var direction = (body.global_position - global_position).normalized()
+	body.apply_impulse(-direction*bounce_impulse)
 ```
 
 Additionally, active bumpers change sprite on hit (third line in the above code block) and reset one second after exiting the area. A naïve way of adding responsiveness, but it works.
 
-## Launcher
+```
+func _on_hit_timeout():
+	_default_sprite.texture = default_texture
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		_timer.start(hit_duration)
+```
+
+## Plunger
+
+Plunger is an AnimatableBody2D and it is moved using code. 
+It works by detecting palyers input press (in this case down arrow) and using parallel Tweens to prime the plunger and squash the sprite. When the player releases the button the plunger is lauched using tweens as well.
+
+```
+func _input(event: InputEvent) -> void:
+	if event.is_action("ui_down"):
+		if _tween: _tween.kill()
+		_tween = create_tween().set_parallel(true)
+		_tween.set_trans(_tween.TRANS_LINEAR)
+		_tween.set_process_mode(_tween.TWEEN_PROCESS_PHYSICS)
+		if event.is_pressed():
+			_tween.set_ease(_tween.EASE_IN)
+			_tween.tween_property(self, "position", _start_pos+Vector2(0, prime_distance), 1/prime_speed)
+			_tween.tween_property($PlungerSprite, "scale",  _start_sprite_scale - Vector2(0, squash_scale), 1/prime_speed)
+		else:
+			_tween.tween_property(self, "position", _start_pos, 1/launch_speed)
+			_tween.tween_property($PlungerSprite, "scale",  _start_sprite_scale, 1/launch_speed)
+```
