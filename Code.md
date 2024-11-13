@@ -29,7 +29,7 @@ Active bumpers additionally have an area2d node attached to them. This allows fo
 ```
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") and body is RigidBody2D:
-		default_sprite.texture = on_hit_texture
+		_default_sprite.texture = on_hit_texture
 		var direction = (body.global_position - global_position).normalized()
 		body.apply_impulse(-direction*100)
 ```
