@@ -38,6 +38,7 @@
 |Launch pinball|Press right arrow|Right flipper rotates up|
 
 5. Test for bumper functionality
+
 |Preconditions|Steps|Expected result|
 | ----------- | ----------- | ----------- |
 |Launch pinball|Wait for the pinball to collide with bumper|Pinball bounces off the bumper<br>Score increases|
