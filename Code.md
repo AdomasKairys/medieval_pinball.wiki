@@ -4,7 +4,7 @@ The game heavily relies on rigid body physics to work, but for more certain even
 
 ## Environment
 
-Environment is made using the path node that is dynamically converted into polygons at runtime (see _[curve_wall.gd](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/curve_wall.gd)_ )
+Environment is made using the path node that is dynamically converted into polygons at runtime (see _[curve_wall.gd](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/curve_wall.gd)_)
 
 ```
 func _ready() -> void:
@@ -21,7 +21,7 @@ Physics material bounce for walls is set to zero
 
 ## Bumpers
 
-There are two types of bumpers: passive and active. Passive bumpers are static bodies with colliders and a physics material bounce set to 1. Active bumpers, on the other hand, have an Area2D node attached, allowing for collision detection. When hit, they push the ball in the opposite direction and change their sprite.
+There are two types of bumpers: passive and active. Passive bumpers are static bodies with colliders and a physics material bounce set to 1. [Active bumpers](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/bumper.gd), on the other hand, have an Area2D node attached, allowing for collision detection. When hit, they push the ball in the opposite direction and change their sprite.
 
 ```
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -45,7 +45,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 ## Plunger
 
-The plunger is an AnimatableBody2D controlled by code. It operates by detecting player input (in this case, the down arrow key) and using parallel tweens to prime the plunger and squash the sprite. When the player releases the button, the plunger is launched using tweens as well.
+[The plunger](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/plunger.gd) is an AnimatableBody2D controlled by code. It operates by detecting player input (in this case, the down arrow key) and using parallel tweens to prime the plunger and squash the sprite. When the player releases the button, the plunger is launched using tweens as well.
 
 ```
 func _input(event: InputEvent) -> void:
@@ -65,7 +65,7 @@ func _input(event: InputEvent) -> void:
 
 ## Flippers
 
-Like plungers, flippers are AnimatableBody2D objects. However, unlike plungers, they don't use tweens. Instead, input detection and rotation are handled in the __physics_process function. Flipper rotation is adjusted using the _lerp_angle function, with the rotation direction depending on the flipper's position (left or right).
+Like plungers, [flippers](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/flipper.gd)are AnimatableBody2D objects. However, unlike plungers, they don't use tweens. Instead, input detection and rotation are handled in the __physics_process function. Flipper rotation is adjusted using the _lerp_angle function, with the rotation direction depending on the flipper's position (left or right).
 
 ```
 func _physics_process(delta) -> void:
@@ -79,14 +79,14 @@ func _physics_process(delta) -> void:
 
 Bumpers aren't the only way to earn points. There are also trigger areas (Area2D) that award the player a certain number of points upon entry, breakable objectives that give points on collision and upon breaking, and collectible objectives that provide a large number of points but disappear after collision.
 
-Most simple objectives (trigger areas) have this script attached to them, including bumpers.
+Most [simple objectives](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/objective.gd) (trigger areas) have this script attached to them, including bumpers.
 
 ```
 func _on_body_entered(body: Node2D) -> void:
 	GameManager.increase_score(points)
 ```
 
-Breakable objective has a bit more going on. Just like bumpers, it bounces the player off in the opposite direction but gets destroyed after a certain number of hits.
+[Breakable objective](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/breakable.gd) has a bit more going on. Just like bumpers, it bounces the player off in the opposite direction but gets destroyed after a certain number of hits.
 
 ```
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -113,7 +113,7 @@ func _disable_node():
 	hide()
 ```
 
-Collectible objectives are similar to simple trigger objectives, with the main difference being that they are temporary and disappear after being picked up. When collected, a short animation is played using tweens.
+[Collectible objectives](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/pickable.gd) are similar to simple trigger objectives, with the main difference being that they are temporary and disappear after being picked up. When collected, a short animation is played using tweens.
 
 ```
 func _on_body_entered(body: Node2D) -> void:
@@ -134,7 +134,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 ## Game and Score Manager
 
-The game uses a singleton to store and update the player's score and high score. The high score is saved to a file, allowing it to persist across multiple game sessions.
+The game uses a [singleton](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/singeltons/game_manager.gd) to store and update the player's score and high score. The high score is saved to a file, allowing it to persist across multiple game sessions.
 
 ```
 func _save() -> void:
@@ -158,7 +158,7 @@ func increase_score(points: int):
 	emit_signal("score_changed")
 ```
 
-When the player falls in the pit, a script (_middle_gutter.gd_) attached to the node calls the game manager singleton to emit a signal and end the game.
+When the player falls in the pit, a script (_[middle_gutter.gd](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/middle_gutter.gd)_) attached to the node calls the game manager singleton to emit a signal and end the game.
 
 The [game controller](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/game_controller.gd) handles UI updates by connecting to signals emitted by the game manager.
 
