@@ -1,4 +1,4 @@
-# Game code
+# Game Code
 
 The game heavily relies on rigid body physics to work, but for more certain events to occur we do need some code.
 
