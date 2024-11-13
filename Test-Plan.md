@@ -1,7 +1,7 @@
 # Known issues
 
 * Game is not balanced, some areas of the map actively interfere with gameplay. Fix: change map layout
-* No indication breakable objects health
+* No indication on breakable objects health state
 
 # Test cases
 
