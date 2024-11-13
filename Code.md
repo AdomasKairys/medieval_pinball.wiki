@@ -4,7 +4,7 @@ The game heavily relies on rigid body physics to work, but for more certain even
 
 ## Environment
 
-Environment is made using the path node that is dynamically converted into polygons at runtime (see _[curve_wall.gd](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/curve_wall.gd)_)
+Environment is made using the path node that is dynamically converted into polygons at runtime (see _[curve_wall.gd](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/curve_wall.gd)_ )
 
 ```
 func _ready() -> void:
