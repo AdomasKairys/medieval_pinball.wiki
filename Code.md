@@ -66,3 +66,15 @@ func _input(event: InputEvent) -> void:
 			_tween.tween_property(self, "position", _start_pos, 1/launch_speed)
 			_tween.tween_property($PlungerSprite, "scale",  _start_sprite_scale, 1/launch_speed)
 ```
+
+## Flippers
+
+Like plungers, flippers are AnimatableBody2D, but unlike plunger it doesnt use tweens, instead the input detection and rotation is done in __physics_process_ function. Flipper rotation is changed using _lerp_angle_ method. Rotation direction also depends on which flipper it is (left or right).
+
+```
+func _physics_process(delta) -> void:
+	if Input.is_action_pressed(_action):
+		rotation = lerp_angle(rotation, rotation_max*PI/180*_rotation_dir, flippper_rotation_speed*delta)
+	else:
+		rotation = lerp_angle(rotation, rotation_min*PI/180*_rotation_dir, flippper_rotation_speed*delta)
+```
