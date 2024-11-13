@@ -69,7 +69,7 @@ func _input(event: InputEvent) -> void:
 
 ## Flippers
 
-Like plungers, flippers are AnimatableBody2D, but unlike plunger it doesnt use tweens, instead the input detection and rotation is done in __physics_process_ function. Flipper rotation is changed using _lerp_angle_ method. Rotation direction also depends on which flipper it is (left or right).
+Like plungers, flippers are AnimatableBody2D, but unlike plunger it does not use tweens. Instead, the input detection and rotation is done in the __physics_process_ function. Flipper rotation is changed using _lerp_angle_ method where the rotation direction depends on flipper position (left or right).
 
 ```
 func _physics_process(delta) -> void:
