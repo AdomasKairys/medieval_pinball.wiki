@@ -9,3 +9,6 @@ This prototype will only have the following:
 * Plunger
 * Bumper
 * Dead bumper
+
+Additional feature added that is not common in pinball machines are breakable walls.
+Idea behind this is that an objective is surrounded by walls which the ball has to break in order to get to it. This objective is, thematically, a King.
