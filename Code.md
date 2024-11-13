@@ -162,3 +162,76 @@ When the player falls in the pit, a script (_[middle_gutter.gd](https://github.c
 
 The [game controller](https://github.com/AdomasKairys/medieval_pinball/blob/main/scripts/game_controller.gd) handles UI updates by connecting to signals emitted by the game manager.
 
+# Script Variable
+
+This section contains details about exported variables in GoDot editor
+
+### _breakable.gd_
+
+_hit_count_ - how many hits it takes to destroy an object (note that it technically hit an extra time since the last hit destroys without pushing the player)
+
+_hit_score_ - how many points are awarded for hitting the object
+
+_break_score_ - how many points are awarded for destroying the object
+
+_bounce_impulse_ - push impulse strenght
+
+### _bumper.gd_
+
+_default_texture_ - default texture of the bumper
+
+__on_hit_texture_ - texture the bumper changes into when it gets hit
+
+_sprite_scale_ - scale of the attached texture
+
+_hit_duration_ - how long does it take for texture to reset back to default on hit
+
+_bounce_impulse_ - push impulse strenght
+
+### _flipper.gd_
+
+_is_left_ - whether the flipper is on the left or not
+
+_flipper_rotation_speed_ - how fast do the flippers rotate on button press
+
+_rotation_max_ - maximum angel of the flipper in degrees
+
+_rotation_min_ - minimum angle of the flipper in degrees
+
+### _game_controller.gd_
+
+_score_text_ - ui text lable for regular score
+
+_high_score_text_ - ui text lable for high score
+
+### _plunger.gd_
+
+_squash_scale_ - how much does the sprite get squashed in y scale
+
+_launch_speed_ - release speed of the plunger
+
+_prime_speed_ - how fast the plunger gets pulled back
+
+_prime_distance_ - how far does the plunger get pulled back
+
+### _pickable.gd_
+
+_default_texture_ - default texture of the bumper
+
+__on_hit_texture_ - texture the bumper changes into when it gets hit
+
+_sprite_scale_ - scale of the attached texture
+
+_animation_up_duration_ - how fast does the object move up during the animation
+
+_animation_down_duration_ - how fast does the object move down during the animation
+
+_animation_up_distance_ - how far does the object move up
+
+_animation_down_distance_ - how far does the object move down
+
+_points_ - how many points are awarded when object is collected
+
+### _objective.gd_
+
+_points_ - how many points are awarded on collision
